@@ -1,0 +1,14 @@
+[
+ { "room": "club_start",                "type": "teach",   "intensity": 0.1 },
+ { "room": "lap1_leg1_empty",           "type": "tension", "intensity": 0.35 },
+ { "room": "lap1_legs2_3_locked_doors", "type": "tension", "intensity": 0.45 },
+ { "room": "lap1_janitor",              "type": "tension", "intensity": 0.55 },
+ { "room": "club_return_1",             "type": "rest",    "intensity": 0.25 },
+ { "room": "lap2_leg1_empty",           "type": "tension", "intensity": 0.6 },
+ { "room": "lap2_wc",                   "type": "tension", "intensity": 0.8 },
+ { "room": "lap2_legs2_to_4",           "type": "tension", "intensity": 0.6 },
+ { "room": "club_return_2",             "type": "rest",    "intensity": 0.3 },
+ { "room": "dressing_room",             "type": "tension", "intensity": 0.75 },
+ { "room": "lap3_leg1_silence",         "type": "rest",    "intensity": 0.45 },
+ { "room": "lap3_legs2_to_exit",        "type": "climax",  "intensity": 1.0 }
+]
