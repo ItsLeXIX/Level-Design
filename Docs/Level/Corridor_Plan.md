@@ -70,3 +70,15 @@ Route: dance-floor stairs → strobe (dancers vanish) → door A → lap 1 → d
 - `Loop3` main-room items from the earlier plan (`Mess`, `ChairCircle`, `Belongings`) are untouched.
 - Blood placeholder: verified in play mode (`phase_lap2_blood_*.png`). Edit-mode camera renders of static objects can be stale, so check lighting and placement in play mode.
 - The flicker lights in Loop2 were repositioned and extended by hand (`FXLight_Flicker_1-4`, plus two extra copies of `_3`); the scene state is the source of truth, the build script positions above are obsolete.
+
+## Route test with the cinematic start (real W/E input, planned steering)
+Mapping: copy 0 = intro (cinematic ends on its dance floor), lap 1 corridor = copy 1, lap 2 = copy 2, lap 3 = copy 3 (key + exit). There is no copy 4. Copy 0's door-A teleport is on; copies 1 and 2 start with door A closed and the teleport off until `DoorB_Return`; copy 3 has door A closed, door B closed, no teleport.
+
+| Step | Result |
+|---|---|
+| cinematic (45 s + E) | ends on copy 0's dance floor, X 0 |
+| deck -> door A (copy 0) | teleport, X 0 -> 200 at 17.6 s, no second teleport |
+| lap 1 (copy 1) -> door B | 27.5 s, DoorB_Return fires, door A reopens |
+| copy 1 main room -> door A | X 200 -> 400 after 17.4 s |
+| lap 2 (copy 2) with the WC detour -> door B | 33.9 s |
+| copy 2 main room -> door A | X 400 -> 600 after 17.2 s |
