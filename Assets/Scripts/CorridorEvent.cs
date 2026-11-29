@@ -27,12 +27,13 @@ public class CorridorEvent : MonoBehaviour
         if (sound != null) sound.Play();
         if (shakeTime > 0f) StartCoroutine(Shake());
 
-        foreach (Light light in blackoutLights) light.enabled = false;
+        // skip empty slots (a light that was deleted) so the event still runs
+        foreach (Light light in blackoutLights) if (light != null) light.enabled = false;
         yield return new WaitForSeconds(blackoutTime);
 
-        foreach (GameObject obj in turnOff) obj.SetActive(false);
-        foreach (GameObject obj in turnOn) obj.SetActive(true);
-        foreach (Light light in blackoutLights) light.enabled = true;
+        foreach (GameObject obj in turnOff) if (obj != null) obj.SetActive(false);
+        foreach (GameObject obj in turnOn) if (obj != null) obj.SetActive(true);
+        foreach (Light light in blackoutLights) if (light != null) light.enabled = true;
 
         if (newWalkSpeed > 0f)
             player.GetComponent<FirstPersonController>().moveSpeed = newWalkSpeed;
