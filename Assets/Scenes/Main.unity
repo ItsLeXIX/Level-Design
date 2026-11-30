@@ -7383,6 +7383,14 @@ MonoBehaviour:
   - {fileID: 2058929213}
   - {fileID: 1190265177}
   - {fileID: 161135686}
+  - {fileID: 794833625}
+  - {fileID: 439402368}
+  blackoutObjects:
+  - {fileID: 1216640398}
+  - {fileID: 2075416836}
+  - {fileID: 1806738661}
+  - {fileID: 597083992}
+  - {fileID: 434442715}
   blackoutTime: 0.3
   sound: {fileID: 1721888489}
   shakeTime: 1.5
@@ -25273,6 +25281,7 @@ MonoBehaviour:
   - {fileID: 982749364}
   turnOn: []
   blackoutLights: []
+  blackoutObjects: []
   blackoutTime: 0
   sound: {fileID: 0}
   shakeTime: 0
@@ -27951,6 +27960,7 @@ MonoBehaviour:
   - {fileID: 1197755888}
   turnOn: []
   blackoutLights: []
+  blackoutObjects: []
   blackoutTime: 0
   sound: {fileID: 0}
   shakeTime: 0
@@ -60963,6 +60973,7 @@ MonoBehaviour:
   turnOn:
   - {fileID: 968516997}
   blackoutLights: []
+  blackoutObjects: []
   blackoutTime: 0
   sound: {fileID: 0}
   shakeTime: 0
@@ -107225,7 +107236,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -138015,6 +138026,7 @@ MonoBehaviour:
   - {fileID: 167122529}
   turnOn: []
   blackoutLights: []
+  blackoutObjects: []
   blackoutTime: 0
   sound: {fileID: 0}
   shakeTime: 0
@@ -180716,7 +180728,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -221917,7 +221929,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -230837,7 +230849,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -287167,6 +287179,7 @@ MonoBehaviour:
   turnOn:
   - {fileID: 1273246145}
   blackoutLights: []
+  blackoutObjects: []
   blackoutTime: 0
   sound: {fileID: 60726907}
   shakeTime: 0.2
@@ -291282,7 +291295,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -313505,7 +313518,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -409575,6 +409588,7 @@ MonoBehaviour:
   - {fileID: 1233626154}
   - {fileID: 900569876}
   blackoutLights: []
+  blackoutObjects: []
   blackoutTime: 0
   sound: {fileID: 0}
   shakeTime: 0
@@ -420339,7 +420353,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -425264,7 +425278,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -468818,7 +468832,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -496458,7 +496472,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -589621,7 +589635,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -596862,7 +596876,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -602016,6 +602030,7 @@ MonoBehaviour:
   - {fileID: 78166993}
   turnOn: []
   blackoutLights: []
+  blackoutObjects: []
   blackoutTime: 0
   sound: {fileID: 0}
   shakeTime: 0
@@ -642177,7 +642192,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -643564,6 +643579,7 @@ MonoBehaviour:
   turnOn:
   - {fileID: 286174199}
   blackoutLights: []
+  blackoutObjects: []
   blackoutTime: 0
   sound: {fileID: 700335761}
   shakeTime: 2.5
@@ -658036,7 +658052,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -676620,7 +676636,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -704553,7 +704569,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -724311,7 +724327,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -747778,7 +747794,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -759588,7 +759604,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -765584,6 +765600,7 @@ MonoBehaviour:
   - {fileID: 131156440}
   - {fileID: 768999048}
   blackoutLights: []
+  blackoutObjects: []
   blackoutTime: 0
   sound: {fileID: 0}
   shakeTime: 0
@@ -778399,6 +778416,7 @@ MonoBehaviour:
   turnOff: []
   turnOn: []
   blackoutLights: []
+  blackoutObjects: []
   blackoutTime: 0
   sound: {fileID: 349822584}
   shakeTime: 0
@@ -787753,6 +787771,7 @@ MonoBehaviour:
   turnOn:
   - {fileID: 1505827674}
   blackoutLights: []
+  blackoutObjects: []
   blackoutTime: 0
   sound: {fileID: 441499493}
   shakeTime: 0

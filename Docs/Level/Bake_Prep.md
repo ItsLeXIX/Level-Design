@@ -7,12 +7,10 @@ No Generate Lighting or Clear Baked Data was run.
 1. **Scrolling LEDs will bake a frozen glow.** `LED_Panel_02`, `LED_Panel_03`, `LED_Panel_06` (and `DanceFloor_Mat_01`) are set to **Baked Emissive**, and the wall pieces are Contribute GI. The materials were not changed. Set their Global Illumination to None before baking if you do not want that.
 2. `LED_Panel_01`, `PolygonClub_Mat_01_A`, `PolygonClub_Mat_01_A_Dim`, `Triangles_Wall_01(_Dim)`, `Wall_12` and `_Glass` are **Any Emissive**, so their glow bakes too (realtime GI is off).
 3. **Until you bake, Baked lights still render in real time**, now with soft shadows. URP then runs out of shadow atlas and drops some shadows (242 warnings in the route test), which lets a little light into leg 1. With the Baked lights switched off, leg 1 matches as before.
-4. **Lap 2 collapse blackout: fixed list, but not a total blackout.** `Event_Collapse.blackoutLights` now holds 10 live lights: 5 `FXLight_Flicker` and 5 prop lights (4 toilet signs, exit sign at the leg 2/3 corner), the latter Realtime with soft shadows. In the play test:
-   - `FXLight_Flicker_2` was lit for 39 of 41 blackout frames: its `FlickerLight` script switched it back on. Which light does this depends on timing. Needs a script change.
-   - The exit sign at the **NE corner** (28.35, 2.91, 18.75), 4 m from the player, is not in the list and stayed on. It is Baked, and it lights leg 1, so adding it should be done the same way in all four copies.
-   - Glowing meshes (tube, signs) are materials and stay bright.
-   - Screenshots: `Docs/Screenshots/Corridor/collapse_before.png`, `collapse_during.png`.
-   - The 5 prop lights are Realtime only in copy 2 (Baked elsewhere). Check leg 1 and the NE corner across copies after the bake.
+4. **Lap 2 collapse blackout: total.** `CorridorEvent` now also disables each blackout light's scripts and hides `blackoutObjects`. `Event_Collapse` has 12 lights (5 `FXLight_Flicker`, 4 toilet signs, both corner exit signs, `Drinks_Fridge_02`, which spilled in through the wall) and 5 glowing meshes (3 leg 2 tubes, 2 exit signs). Play test: all 17 dark on 33 of 33 frames, all back afterwards. Only the scene-wide `Moonlight` still lights the view.
+   - The script re-enables **every** script on a blackout light afterwards, including any that was off before.
+   - After a bake, glow that emissive meshes baked into lightmaps cannot be blacked out (see items 1 and 2).
+6. **Leg 1 between copies 0/1 and 2/3 now differs slightly even with Realtime lights only:** about 6,000 of 518,400 pixels straight down (was 13 and 19), faint seams along the north wall, at most 38 of 255. Copy 1 vs 2 is 4. It comes from the toilet signs now casting realtime shadows in every copy, which squeezes the shadow atlas. With their shadows off it drops to about 630. Not changed; options are shadows off on those signs or a larger additional-light shadow atlas (not tested).
 5. Edit mode showed the restored LED walls as solid magenta until Play mode had been entered once.
 
 ## Lightmap UVs
@@ -23,18 +21,18 @@ Generate Lightmap UVs enabled on 836 of 836 models in `Assets/PolygonNightclubs/
 
 | Copy | Realtime | Baked | Inactive, untouched |
 |---|---|---|---|
-| 0 | 44 | 15 | 184 |
-| 1 | 16 | 43 | 186 |
-| 2 | 22 | 6 | 224 |
-| 3 | 53 | 15 | 180 |
+| 0 | 50 | 9 | 184 |
+| 1 | 22 | 37 | 186 |
+| 2 | 23 | 5 | 224 |
+| 3 | 59 | 9 | 180 |
 | Moonlight | 0 | 1 | 0 |
-| Total | 135 | 80 | 774 |
+| Total | 154 | 61 | 774 |
 
-Realtime = 25 `FXLight_*` + 105 prop lights with `NightFlicker` (your choice) + 5 collapse blackout lights in copy 2. Baked lights have Shadow Type Soft. Realtime lights were not changed.
+Realtime = 25 `FXLight_*` + 105 prop lights with `NightFlicker` (your choice) + the 4 toilet signs and 2 corner exit signs in every copy (24). Baked lights have Shadow Type Soft. Realtime lights were not changed.
 
 ### Switched by a script but not named `FXLight_`
 
-The 5 collapse prop lights in copy 2 (`Sign_Toilet_M_01`, `M_02`, `F_01`, `F_02`, `Exit_Sign_01` at (28.75, 2.91, -15.85)), switched by `Event_Collapse`. The inactive duplicates are no longer referenced by anything.
+In copy 2, by `Event_Collapse`: the 4 toilet signs, both corner exit signs and `Drinks_Fridge_02`. The same sign lights are Realtime in copies 0, 1 and 3 so the copies match.
 
 ### Every light that stays Realtime
 
@@ -141,11 +139,30 @@ The 5 collapse prop lights in copy 2 (`Sign_Toilet_M_01`, `M_02`, `F_01`, `F_02`
 | 3 | `L_SM_Prop_Sign_Syncola_02` | NightFlicker | 1 | (19.3, 3.6, 13.8) |
 | 3 | `L_SM_Prop_Sign_White_Cloud_01` | NightFlicker | 1 | (19.2, 4.0, -1.3) |
 | 3 | `L_SM_Prop_TV_01` | NightFlicker | 1 | (19.7, 1.9, -8.0) |
-| 2 | `L_SM_Prop_Exit_Sign_01` | CorridorEvent Event_Collapse blackoutLights | 1 | (28.8, 2.9, -15.9) |
-| 2 | `L_SM_Prop_Sign_Toilet_F_01` | CorridorEvent Event_Collapse blackoutLights | 1 | (27.3, 1.7, 10.3) |
-| 2 | `L_SM_Prop_Sign_Toilet_F_02` | CorridorEvent Event_Collapse blackoutLights | 1 | (27.3, 1.5, 8.8) |
-| 2 | `L_SM_Prop_Sign_Toilet_M_01` | CorridorEvent Event_Collapse blackoutLights | 1 | (27.3, 1.7, 15.2) |
-| 2 | `L_SM_Prop_Sign_Toilet_M_02` | CorridorEvent Event_Collapse blackoutLights | 1 | (27.3, 1.5, 13.8) |
+| 0 | `L_SM_Prop_Exit_Sign_01` | matches the copy 2 collapse light | 1 | (28.8, 2.9, -15.9) |
+| 0 | `L_SM_Prop_Exit_Sign_01` | matches the copy 2 collapse light | 1 | (28.4, 2.9, 18.8) |
+| 0 | `L_SM_Prop_Sign_Toilet_F_01` | matches the copy 2 collapse light | 1 | (27.3, 1.7, 10.3) |
+| 0 | `L_SM_Prop_Sign_Toilet_F_02` | matches the copy 2 collapse light | 1 | (27.3, 1.5, 8.8) |
+| 0 | `L_SM_Prop_Sign_Toilet_M_01` | matches the copy 2 collapse light | 1 | (27.3, 1.7, 15.2) |
+| 0 | `L_SM_Prop_Sign_Toilet_M_02` | matches the copy 2 collapse light | 1 | (27.3, 1.5, 13.8) |
+| 1 | `L_SM_Prop_Exit_Sign_01` | matches the copy 2 collapse light | 1 | (28.8, 2.9, -15.9) |
+| 1 | `L_SM_Prop_Exit_Sign_01` | matches the copy 2 collapse light | 1 | (28.4, 2.9, 18.8) |
+| 1 | `L_SM_Prop_Sign_Toilet_F_01` | matches the copy 2 collapse light | 1 | (27.3, 1.7, 10.3) |
+| 1 | `L_SM_Prop_Sign_Toilet_F_02` | matches the copy 2 collapse light | 1 | (27.3, 1.5, 8.8) |
+| 1 | `L_SM_Prop_Sign_Toilet_M_01` | matches the copy 2 collapse light | 1 | (27.3, 1.7, 15.2) |
+| 1 | `L_SM_Prop_Sign_Toilet_M_02` | matches the copy 2 collapse light | 1 | (27.3, 1.5, 13.8) |
+| 2 | `L_SM_Prop_Exit_Sign_01` | matches the copy 2 collapse light | 1 | (28.8, 2.9, -15.9) |
+| 2 | `L_SM_Prop_Exit_Sign_01` | matches the copy 2 collapse light | 1 | (28.4, 2.9, 18.8) |
+| 2 | `L_SM_Prop_Sign_Toilet_F_01` | matches the copy 2 collapse light | 1 | (27.3, 1.7, 10.3) |
+| 2 | `L_SM_Prop_Sign_Toilet_F_02` | matches the copy 2 collapse light | 1 | (27.3, 1.5, 8.8) |
+| 2 | `L_SM_Prop_Sign_Toilet_M_01` | matches the copy 2 collapse light | 1 | (27.3, 1.7, 15.2) |
+| 2 | `L_SM_Prop_Sign_Toilet_M_02` | matches the copy 2 collapse light | 1 | (27.3, 1.5, 13.8) |
+| 3 | `L_SM_Prop_Exit_Sign_01` | matches the copy 2 collapse light | 1 | (28.8, 2.9, -15.9) |
+| 3 | `L_SM_Prop_Exit_Sign_01` | matches the copy 2 collapse light | 1 | (28.4, 2.9, 18.8) |
+| 3 | `L_SM_Prop_Sign_Toilet_F_01` | matches the copy 2 collapse light | 1 | (27.3, 1.7, 10.3) |
+| 3 | `L_SM_Prop_Sign_Toilet_F_02` | matches the copy 2 collapse light | 1 | (27.3, 1.5, 8.8) |
+| 3 | `L_SM_Prop_Sign_Toilet_M_01` | matches the copy 2 collapse light | 1 | (27.3, 1.7, 15.2) |
+| 3 | `L_SM_Prop_Sign_Toilet_M_02` | matches the copy 2 collapse light | 1 | (27.3, 1.5, 13.8) |
 
 ## Static flags
 
