@@ -4,13 +4,36 @@ Two passes. No bake, no lighting settings, packages, scripts or seating changed.
 
 ## Open items
 
-1. **Leg 1 is much closer but not pixel-identical across all copies.**
-   - Straight down leg 1 (the view at the teleport): copy 0 = copy 1 and copy 2 = copy 3 (2 and 16 pixels differ).
-   - Copy 1 to copy 2 differs at the far NE corner, because 8 lights there sit about 0.6-1.2 m differently in copies 0/1 than in 2/3 (`Exit_Sign_01` at the corner, the 4 toilet signs, `Jukebox_01`, `Neon_Shape_05`, `Sign_Syncola_02`). With copy 1's positions matched to copy 2's, the difference drops to about 4 pixels. This predates both passes and was left alone.
-   - Looking back at door A there are thin slivers along the door frame and wall foot: real gaps in the models let a little light through, and copies dim those lights differently.
-2. **FPS cost of the new shadows** (table below): copy 0 and copy 1 main rooms take roughly twice as long per frame. Baking these lights would remove most of that cost.
-3. **The green exit-sign wall competes with the ring when `FXLight_ExitSign` pulses to its peak.** It was kept as is.
-4. Copy 0 door A and lap-route timing have not been re-tested by hand since the first pass.
+1. **Looking back at door A is not pixel-identical.** Thin slivers show along the door frame, where the models have real gaps and copies light them differently. In copy 0, door A is also open, so its exit-sign light spills through the doorway. Straight ahead at each teleport the copies match.
+2. **FPS cost of the shadows** (table below). Baking would remove most of it.
+3. Door A and lap-route timing have not been re-tested by hand since the first pass.
+
+## Third pass
+
+- **8 NE-corner lights** in copies 0 and 1 moved to the copy 2/3 positions: `Exit_Sign_01` (corner), the 4 toilet signs, `Jukebox_01`, `Neon_Shape_05`, `Sign_Syncola_02`.
+- **`FXLight_ExitSign`:** soft shadows (tier Low) in all four copies. Copies 1 and 2 only: range 14 to **4.5**, pulse 10-80 to **3-24** (same 2 s period). Copies 0 and 3 keep range 14 and pulse 10-80. The corridor no longer has its green tint in any copy.
+
+| Leg 1, at each copy's pulse peak (pixels differing by more than 2) | Copy 0 vs 1 | 1 vs 2 | 2 vs 3 |
+|---|---|---|---|
+| Straight down leg 1 | 13 | 4 | 19 |
+| From the NE end looking west | 955 | 25 | 305 |
+| Looking back at door A | 133587 (open door) | 5645 | 17509 |
+
+Teleport check with door A open behind in the source copy: forward view differs by 4 pixels (1 to 2) and 19 pixels (2 to 3).
+
+**Bleed:** exit sign, new lights and sirens on vs off (both siren phases): leg 3 and side rooms unchanged. In copy 2 the shortened exit sign shows faintly through the door A frame (at most 23 of 255).
+
+**Copy 2 door B, mean / 95th / 99th percentile, exit sign at peak:**
+
+| Area | Red phase | Blue phase |
+|---|---|---|
+| Ring | 22.6 / 102 / 241 | 20.9 / 87 / 241 |
+| Green exit wall | 18.5 / 59 / 102 (was 45.2 / 107 / 187) | same |
+| Front sofa | 18.5 / 27 / 29 | same |
+
+**FPS now (same method as below):** copy 0 door B 123, copy 1 door B 142, copy 2 door B 254, copy 1 north end 152, copy 2 north end 268, leg 1 copies 1/2/3 228 / 288 / 219.
+
+The sections below describe the second pass; where they differ, the figures above are current.
 
 ## Sirens (copy 2)
 

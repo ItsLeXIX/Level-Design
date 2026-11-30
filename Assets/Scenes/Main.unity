@@ -106235,7 +106235,7 @@ Transform:
   m_GameObject: {fileID: 298844599}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 229.15, y: 2.9147298, z: 18.75}
+  m_LocalPosition: {x: 228.35, y: 2.9147298, z: 18.75}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -220210,7 +220210,7 @@ Transform:
   m_GameObject: {fileID: 603107895}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 27.935, y: 1.7, z: 10.3}
+  m_LocalPosition: {x: 27.334991, y: 1.7, z: 10.3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -253848,8 +253848,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83c8253fffd0cc447a5fdcbe389043c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PulseLight
-  minIntensity: 10
-  maxIntensity: 80
+  minIntensity: 3
+  maxIntensity: 24
   secondsPerPulse: 2
 --- !u!108 &694385935
 Light:
@@ -253863,12 +253863,12 @@ Light:
   m_Type: 2
   m_Color: {r: 0.3, g: 1, b: 0.45, a: 1}
   m_Intensity: 24
-  m_Range: 14
+  m_Range: 4.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -253929,7 +253929,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
-  m_AdditionalLightsShadowResolutionTier: 2
+  m_AdditionalLightsShadowResolutionTier: 0
   m_CustomShadowLayers: 0
   m_LightCookieSize: {x: 1, y: 1}
   m_LightCookieOffset: {x: 0, y: 0}
@@ -302470,7 +302470,7 @@ Transform:
   m_GameObject: {fileID: 835029203}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 220.36697, y: 2.4, z: 16.1}
+  m_LocalPosition: {x: 219.367, y: 2.4, z: 16.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -347314,6 +347314,7 @@ GameObject:
   - component: {fileID: 968516998}
   - component: {fileID: 968516999}
   - component: {fileID: 968517000}
+  - component: {fileID: 968517001}
   m_Layer: 0
   m_Name: FXLight_ExitSign
   m_TagString: Untagged
@@ -347353,7 +347354,7 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -347416,6 +347417,35 @@ MonoBehaviour:
   minIntensity: 10
   maxIntensity: 80
   secondsPerPulse: 2
+--- !u!114 &968517001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 968516997}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 0
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1001 &968616171
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -422427,7 +422457,7 @@ Transform:
   m_GameObject: {fileID: 1165949569}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 227.935, y: 1.7, z: 15.2}
+  m_LocalPosition: {x: 227.33499, y: 1.7, z: 15.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -449149,7 +449179,7 @@ Transform:
   m_GameObject: {fileID: 1244653369}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 220.4689, y: 3.5999997, z: 13.75}
+  m_LocalPosition: {x: 219.26889, y: 3.5999997, z: 13.75}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -450470,7 +450500,7 @@ Transform:
   m_GameObject: {fileID: 1247608636}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 20.468897, y: 3.5999997, z: 13.75}
+  m_LocalPosition: {x: 19.26889, y: 3.5999997, z: 13.75}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -493249,7 +493279,7 @@ Transform:
   m_GameObject: {fileID: 1364022022}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 27.939999, y: 1.5, z: 13.75}
+  m_LocalPosition: {x: 27.340027, y: 1.5, z: 13.75}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -526979,7 +527009,7 @@ Transform:
   m_GameObject: {fileID: 1447387317}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 219.9, y: 0.90357083, z: 13}
+  m_LocalPosition: {x: 218.9, y: 0.90357083, z: 13}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -585345,8 +585375,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83c8253fffd0cc447a5fdcbe389043c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PulseLight
-  minIntensity: 10
-  maxIntensity: 80
+  minIntensity: 3
+  maxIntensity: 24
   secondsPerPulse: 2
 --- !u!108 &1597843128
 Light:
@@ -585360,12 +585390,12 @@ Light:
   m_Type: 2
   m_Color: {r: 0.3, g: 1, b: 0.45, a: 1}
   m_Intensity: 24
-  m_Range: 14
+  m_Range: 4.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -585426,7 +585456,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
-  m_AdditionalLightsShadowResolutionTier: 2
+  m_AdditionalLightsShadowResolutionTier: 0
   m_CustomShadowLayers: 0
   m_LightCookieSize: {x: 1, y: 1}
   m_LightCookieOffset: {x: 0, y: 0}
@@ -585469,7 +585499,7 @@ Transform:
   m_GameObject: {fileID: 1598007982}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 29.15, y: 2.9147298, z: 18.75}
+  m_LocalPosition: {x: 28.350006, y: 2.9147298, z: 18.75}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -652797,7 +652827,7 @@ Transform:
   m_GameObject: {fileID: 1789865278}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 227.935, y: 1.7, z: 10.3}
+  m_LocalPosition: {x: 227.33499, y: 1.7, z: 10.3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -671204,7 +671234,7 @@ Transform:
   m_GameObject: {fileID: 1839265346}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 227.94, y: 1.5, z: 8.75}
+  m_LocalPosition: {x: 227.34003, y: 1.5, z: 8.75}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -718599,7 +718629,7 @@ Transform:
   m_GameObject: {fileID: 1965627820}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 227.94, y: 1.5, z: 13.75}
+  m_LocalPosition: {x: 227.34003, y: 1.5, z: 13.75}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -722009,7 +722039,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
-  m_AdditionalLightsShadowResolutionTier: 2
+  m_AdditionalLightsShadowResolutionTier: 0
   m_CustomShadowLayers: 0
   m_LightCookieSize: {x: 1, y: 1}
   m_LightCookieOffset: {x: 0, y: 0}
@@ -722057,7 +722087,7 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -741945,7 +741975,7 @@ Transform:
   m_GameObject: {fileID: 2024942598}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 27.939999, y: 1.5, z: 8.75}
+  m_LocalPosition: {x: 27.340027, y: 1.5, z: 8.75}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -753671,7 +753701,7 @@ Transform:
   m_GameObject: {fileID: 2056244364}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 27.935, y: 1.7, z: 15.2}
+  m_LocalPosition: {x: 27.334991, y: 1.7, z: 15.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -779297,7 +779327,7 @@ Transform:
   m_GameObject: {fileID: 2122313860}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 19.9, y: 0.90357083, z: 13}
+  m_LocalPosition: {x: 18.899994, y: 0.90357083, z: 13}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -780133,7 +780163,7 @@ Transform:
   m_GameObject: {fileID: 2124142341}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 20.36698, y: 2.4, z: 16.1}
+  m_LocalPosition: {x: 19.367004, y: 2.4, z: 16.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
