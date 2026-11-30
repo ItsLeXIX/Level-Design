@@ -7376,32 +7376,13 @@ MonoBehaviour:
   - {fileID: 108099862}
   - {fileID: 195926346}
   - {fileID: 1198581586}
-  - {fileID: 775124285}
-  - {fileID: 1211595498}
-  - {fileID: 733534707}
-  - {fileID: 1805547356}
-  - {fileID: 303387085}
-  - {fileID: 1885810599}
-  - {fileID: 263990580}
-  - {fileID: 341741991}
-  - {fileID: 361002569}
-  - {fileID: 1902108443}
-  - {fileID: 1226888746}
-  - {fileID: 1617975076}
-  - {fileID: 1862094718}
-  - {fileID: 2122984237}
-  - {fileID: 1796070366}
-  - {fileID: 1682485313}
-  - {fileID: 1804892061}
-  - {fileID: 1990955439}
-  - {fileID: 842037242}
-  - {fileID: 1057910536}
-  - {fileID: 1860218626}
-  - {fileID: 658996128}
-  - {fileID: 923803517}
-  - {fileID: 1679801842}
   - {fileID: 1540703249}
   - {fileID: 207306627}
+  - {fileID: 458296313}
+  - {fileID: 1026081847}
+  - {fileID: 2058929213}
+  - {fileID: 1190265177}
+  - {fileID: 161135686}
   blackoutTime: 0.3
   sound: {fileID: 1721888489}
   shakeTime: 1.5
@@ -60443,7 +60424,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -167943,7 +167924,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -371580,7 +371561,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -434998,7 +434979,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -760483,7 +760464,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1

@@ -7,7 +7,12 @@ No Generate Lighting or Clear Baked Data was run.
 1. **Scrolling LEDs will bake a frozen glow.** `LED_Panel_02`, `LED_Panel_03`, `LED_Panel_06` (and `DanceFloor_Mat_01`) are set to **Baked Emissive**, and the wall pieces are Contribute GI. The materials were not changed. Set their Global Illumination to None before baking if you do not want that.
 2. `LED_Panel_01`, `PolygonClub_Mat_01_A`, `PolygonClub_Mat_01_A_Dim`, `Triangles_Wall_01(_Dim)`, `Wall_12` and `_Glass` are **Any Emissive**, so their glow bakes too (realtime GI is off).
 3. **Until you bake, Baked lights still render in real time**, now with soft shadows. URP then runs out of shadow atlas and drops some shadows (242 warnings in the route test), which lets a little light into leg 1. With the Baked lights switched off, leg 1 matches as before.
-4. **The lap 2 collapse blackout does not reach the prop lights.** `Event_Collapse.blackoutLights` points at 24 lights in Loop2's inactive `NightLights` duplicate. Only the 5 `FXLight_Flicker` lights actually black out. The live toilet signs (4) and exit sign (1) at those spots are now Baked; if you re-point the list at them, set them back to Realtime first.
+4. **Lap 2 collapse blackout: fixed list, but not a total blackout.** `Event_Collapse.blackoutLights` now holds 10 live lights: 5 `FXLight_Flicker` and 5 prop lights (4 toilet signs, exit sign at the leg 2/3 corner), the latter Realtime with soft shadows. In the play test:
+   - `FXLight_Flicker_2` was lit for 39 of 41 blackout frames: its `FlickerLight` script switched it back on. Which light does this depends on timing. Needs a script change.
+   - The exit sign at the **NE corner** (28.35, 2.91, 18.75), 4 m from the player, is not in the list and stayed on. It is Baked, and it lights leg 1, so adding it should be done the same way in all four copies.
+   - Glowing meshes (tube, signs) are materials and stay bright.
+   - Screenshots: `Docs/Screenshots/Corridor/collapse_before.png`, `collapse_during.png`.
+   - The 5 prop lights are Realtime only in copy 2 (Baked elsewhere). Check leg 1 and the NE corner across copies after the bake.
 5. Edit mode showed the restored LED walls as solid magenta until Play mode had been entered once.
 
 ## Lightmap UVs
@@ -20,27 +25,16 @@ Generate Lightmap UVs enabled on 836 of 836 models in `Assets/PolygonNightclubs/
 |---|---|---|---|
 | 0 | 44 | 15 | 184 |
 | 1 | 16 | 43 | 186 |
-| 2 | 17 | 11 | 224 |
+| 2 | 22 | 6 | 224 |
 | 3 | 53 | 15 | 180 |
 | Moonlight | 0 | 1 | 0 |
-| Total | 130 | 85 | 774 |
+| Total | 135 | 80 | 774 |
 
-Realtime = 25 `FXLight_*` + 105 prop lights with `NightFlicker` (your choice). Baked lights have Shadow Type Soft. Realtime lights were not changed.
+Realtime = 25 `FXLight_*` + 105 prop lights with `NightFlicker` (your choice) + 5 collapse blackout lights in copy 2. Baked lights have Shadow Type Soft. Realtime lights were not changed.
 
 ### Switched by a script but not named `FXLight_`
 
-Only these, all inactive and left untouched:
-
-| Light (inactive duplicate) | Position | Listed in |
-|---|---|---|
-| copy 2 `L_SM_Prop_Exit_Sign_01` | (28.8, 2.9, -15.9) | CorridorEvent Event_Collapse blackoutLights |
-| copy 2 `L_SM_Prop_Lighting_Tube_01_Light_01` | (28.8, 2.6, -8.8) | CorridorEvent Event_Collapse blackoutLights |
-| copy 2 `L_SM_Prop_Lighting_Tube_01_Light_01` | (28.8, 2.6, 1.3) | CorridorEvent Event_Collapse blackoutLights |
-| copy 2 `L_SM_Prop_Lighting_Tube_01_Light_01` | (28.8, 2.6, 11.3) | CorridorEvent Event_Collapse blackoutLights |
-| copy 2 `L_SM_Prop_Sign_Toilet_F_01` | (27.3, 1.7, 10.3) | CorridorEvent Event_Collapse blackoutLights |
-| copy 2 `L_SM_Prop_Sign_Toilet_F_02` | (27.3, 1.5, 8.8) | CorridorEvent Event_Collapse blackoutLights |
-| copy 2 `L_SM_Prop_Sign_Toilet_M_01` | (27.3, 1.7, 15.2) | CorridorEvent Event_Collapse blackoutLights |
-| copy 2 `L_SM_Prop_Sign_Toilet_M_02` | (27.3, 1.5, 13.8) | CorridorEvent Event_Collapse blackoutLights |
+The 5 collapse prop lights in copy 2 (`Sign_Toilet_M_01`, `M_02`, `F_01`, `F_02`, `Exit_Sign_01` at (28.75, 2.91, -15.85)), switched by `Event_Collapse`. The inactive duplicates are no longer referenced by anything.
 
 ### Every light that stays Realtime
 
@@ -147,6 +141,11 @@ Only these, all inactive and left untouched:
 | 3 | `L_SM_Prop_Sign_Syncola_02` | NightFlicker | 1 | (19.3, 3.6, 13.8) |
 | 3 | `L_SM_Prop_Sign_White_Cloud_01` | NightFlicker | 1 | (19.2, 4.0, -1.3) |
 | 3 | `L_SM_Prop_TV_01` | NightFlicker | 1 | (19.7, 1.9, -8.0) |
+| 2 | `L_SM_Prop_Exit_Sign_01` | CorridorEvent Event_Collapse blackoutLights | 1 | (28.8, 2.9, -15.9) |
+| 2 | `L_SM_Prop_Sign_Toilet_F_01` | CorridorEvent Event_Collapse blackoutLights | 1 | (27.3, 1.7, 10.3) |
+| 2 | `L_SM_Prop_Sign_Toilet_F_02` | CorridorEvent Event_Collapse blackoutLights | 1 | (27.3, 1.5, 8.8) |
+| 2 | `L_SM_Prop_Sign_Toilet_M_01` | CorridorEvent Event_Collapse blackoutLights | 1 | (27.3, 1.7, 15.2) |
+| 2 | `L_SM_Prop_Sign_Toilet_M_02` | CorridorEvent Event_Collapse blackoutLights | 1 | (27.3, 1.5, 13.8) |
 
 ## Static flags
 
