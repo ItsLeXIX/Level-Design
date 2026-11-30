@@ -203,3 +203,35 @@ Another 23 renderers outside the copies (player) are non-static. 47 objects that
 | Leg 1, Realtime lights only | Straight down: 13 / 4 / 19 pixels differ (0-1, 1-2, 2-3), same as before |
 | Leg 1, as it looks now (Baked still rendering) | Straight down: 5941 / 30 / 6041 faint pixels; only 83 to 99 differ by more than 8 of 255 in 0-1 and 2-3 |
 
+
+## Bake fixes, round 1 (prepared, not baked)
+
+### Emissive materials
+No material used by the scene feeds emission into the bake any more.
+
+- **Realtime Emissive** (URP Lit, not "None"): `PolygonClub_Mat_01_A`, `_A_Dim`, `LED_Panel_01`, `LED_Panel_01_Dim`, `Triangles_Wall_01`, `_Dim`, `Wall_12`, `_Glass`, `Disco_Ball_Mat`. URP switches `_EMISSION` off for "None", which removes the on-screen glow. Realtime GI is off, so nothing is baked.
+- **None**: `LED_Panel_02`, `03`, `06`, `DanceFloor_Mat_01`, `DanceFloor_Mat_01_Off`, `LED_Panel_03_Frozen`, `06_Frozen`, `LED_Panel_01_Off`, `02_Off`, `02_Backdrop_Off`, `03_Off`, `06_Off`, `PolygonClub_Mat_01_A_Off`, `_NeonOff`, `Triangles_Wall_01_Off`. Unity also upgraded the file format of `LED_Panel_03` and `06` on save.
+
+### Light probes
+`BakeProbes` under each copy: 12 groups, 510 probes per copy, identical local positions. The older groups are kept. Probe-lit objects more than 4 m from a probe: 178 / 188 / 74 / 71 (copies 0-3) before, 0 after. None is more than 2 m away. Unity blends probes across groups, so walls do not stop interpolation by themselves.
+
+### Baked fill lights
+`BakedFill` under each copy: 29 rectangle area lights, soft shadows, colour (0.55, 0.68, 1.0).
+
+| Area | Lights | Intensity |
+|---|---|---|
+| Main room, copy 0 and 3 | 6 | 0.504 |
+| Main room, copy 1 (60%) | 6 | 0.302 |
+| Main room, copy 2 (25%) | 6 | 0.126 |
+| Leg 1 / 2 / 3 | 4 / 4 / 3 | 0.381 / 0.509 / 0.482 |
+| Office / Storage / Vestibule | 2 / 2 / 1 | 0.443 / 0.310 / 0.357 |
+| WC M / WC F | 2 / 2 | 0.247 / 0.258 |
+| Coat check / VIP | 1 / 2 | 1.008 / 0.543 |
+
+Everything outside the main-room lights is identical in all four copies.
+
+**The intensities are estimates.** Targets come from the floor brightness lost between the before-bake and after-bake screenshots, but Unity's area-light scaling was not confirmed. They could be up to about 1.8 times too bright or too dim. If so, scale all of them by one factor.
+
+### Settings
+- `Club_Lighting`: lightmap padding 2 to 4 (resolution stays 10).
+- `PC_RPAsset`: additional-light shadow atlas 2048 to 4096. FPS change at the usual views: -10% to +3%.
