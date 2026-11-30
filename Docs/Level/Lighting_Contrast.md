@@ -2,6 +2,26 @@
 
 Two passes. No bake, no lighting settings, packages, scripts or seating changed.
 
+## LED walls restored (current state)
+
+Copies 1 and 2 have the original wall materials again: `LED_Panel_02` (scrolling; 85 slots in copy 1, 79 in copy 2) and `LED_Panel_01` (25 slots each). Kept: the 6 `LED_Panel_02_Backdrop_Off` panels behind the ring, the screens, signs, lights and dance floor. **This replaces every statement below about wall panels being off or dimmed.** `LED_Panel_02_Off`, `LED_Panel_01_Dim` and `LED_Panel_01_Off` are no longer used by the scene.
+
+Copy 2 door B in Play mode, exit sign at peak (mean / 95th / 99th percentile; the walls scroll, so wall figures vary a little over time):
+
+| Area | Red phase | Blue phase |
+|---|---|---|
+| Ring | 23.1 / 102 / 241 | 21.4 / 87 / 241 |
+| LED wall, right | 25.0 / 79 / 111 | same |
+| LED wall, left | 15.6 / 59 / 96 | same |
+| Green exit area | 25.5 / 90 / 125 | same |
+| Front sofa | 18.5 / 27 / 29 | same |
+
+The ring still has the brightest pixels, but the teal walls are close to it on average, cover far more of the frame, and in the blue phase the green exit area's 95th percentile (90) passes the ring's (87).
+
+Leg 1 across copies is unchanged by the restore.
+
+In Edit mode, the restored walls rendered solid magenta in copies 1 and 2 until Play mode had been entered once. Play mode renders them correctly.
+
 ## Open items
 
 1. **Looking back at door A is not pixel-identical.** Thin slivers show along the door frame, where the models have real gaps and copies light them differently. In copy 0, door A is also open, so its exit-sign light spills through the doorway. Straight ahead at each teleport the copies match.
