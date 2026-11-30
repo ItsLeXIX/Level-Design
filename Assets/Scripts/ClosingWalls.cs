@@ -9,7 +9,8 @@ public class ClosingWalls : MonoBehaviour
 
     private Vector3[] targets;
 
-    void OnEnable()
+    // Awake runs only once, so switching the object off and on can't set new targets
+    void Awake()
     {
         targets = new Vector3[panels.Length];
         for (int i = 0; i < panels.Length; i++)
