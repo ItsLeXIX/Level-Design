@@ -1,0 +1,20 @@
+{
+ "start": "lobby",
+ "goal": "exit",
+ "rooms": {
+  "lobby":    { "grants": null, "exits": [ { "to": "club" } ] },
+  "club":     { "grants": null, "exits": [ { "to": "lobby" }, { "to": "leg1" } ] },
+  "leg1":     { "grants": null, "exits": [ { "to": "leg2" }, { "to": "wc", "needs": "wc_key" }, { "to": "storage", "needs": "storage_key" } ] },
+  "leg2":     { "grants": null, "exits": [ { "to": "leg1" }, { "to": "leg3" }, { "to": "staff", "needs": "reserved" }, { "to": "office", "needs": "reserved" } ] },
+  "leg3":     { "grants": null, "exits": [ { "to": "leg2" }, { "to": "leg4" }, { "to": "exit", "needs": "exit_key" }, { "to": "dressing", "needs": "reserved" } ] },
+  "leg4":     { "grants": null, "exits": [ { "to": "leg3" }, { "to": "club" }, { "to": "janitor" } ] },
+  "janitor":  { "grants": "wc_key", "exits": [ { "to": "leg4" } ] },
+  "wc":       { "grants": "storage_key", "exits": [ { "to": "leg1" } ] },
+  "storage":  { "grants": "exit_key", "exits": [ { "to": "leg1" } ] },
+  "exit":     { "grants": null, "exits": [ { "to": "leg3" } ] },
+  "staff":    { "grants": null, "exits": [ { "to": "leg2" } ] },
+  "office":   { "grants": null, "exits": [ { "to": "leg2" } ] },
+  "dressing": { "grants": null, "exits": [ { "to": "leg3" } ] }
+ },
+ "notes": "club->leg1 is Door A (one way in), leg4->club is Door B (one way out). Doors are open gaps in the greybox; keys are design data only."
+}

@@ -1,54 +1,84 @@
 # Main room lighting contrast pass (copies 1 and 2)
 
-Copy 0 and copy 3 are unchanged (checked object by object against the previous commit). No bake, no lighting settings, packages, scripts or seating changed.
+Two passes. No bake, no lighting settings, packages, scripts or seating changed.
 
 ## Open items
 
-1. **Copy 2 focus check fails.** In the door B view the ring is a lit wall and floor strip with black figures, but the two siren-lit sofas in the foreground are much brighter (mean brightness 0-255: sofas about 61, ring area about 33). The sirens were left at intensity 600. At 150 (preview only, not applied) the sofas drop to about 41, still above the ring.
-2. **The north end of the main room stays colourful in both copies.** 23 lights per copy (counting `FXLight_ExitSign`) reach the north corridor (x -7.6 to 30) through the wall, because they have no shadows. Changing them changes how the corridor looks, so they are as before. `FXLight_ExitSign` (green, pulses 10-80) is the strongest of them.
-3. **Leg 1 is not identical across all four copies, and was not before this pass.** `FXLight_ExitSign` lights leg 1 green. Copies 1 and 2 have it, copy 0 turns it on at runtime, copy 3 has none, so the corridor loses its green tint at the copy 2 to 3 teleport. Fix if wanted: copy that light into `Loop3_Outside/FX_Lights` (not done, because copy 3's main room was to be left alone).
+1. **Leg 1 is much closer but not pixel-identical across all copies.**
+   - Straight down leg 1 (the view at the teleport): copy 0 = copy 1 and copy 2 = copy 3 (2 and 16 pixels differ).
+   - Copy 1 to copy 2 differs at the far NE corner, because 8 lights there sit about 0.6-1.2 m differently in copies 0/1 than in 2/3 (`Exit_Sign_01` at the corner, the 4 toilet signs, `Jukebox_01`, `Neon_Shape_05`, `Sign_Syncola_02`). With copy 1's positions matched to copy 2's, the difference drops to about 4 pixels. This predates both passes and was left alone.
+   - Looking back at door A there are thin slivers along the door frame and wall foot: real gaps in the models let a little light through, and copies dim those lights differently.
+2. **FPS cost of the new shadows** (table below): copy 0 and copy 1 main rooms take roughly twice as long per frame. Baking these lights would remove most of that cost.
+3. **The green exit-sign wall competes with the ring when `FXLight_ExitSign` pulses to its peak.** It was kept as is.
+4. Copy 0 door A and lap-route timing have not been re-tested by hand since the first pass.
+
+## Sirens (copy 2)
+
+`FXLight_Siren_Red` / `_Blue` changed from point lights outside the entrance (intensity 600, range 20) to spots behind the ring: intensity 150, range 8, angle 105 / 80, soft shadows, aimed at the north wall around x -9.5. `FlickerLight` unchanged (they alternate). Positions: red (-10.6, 3.9, 14.6), blue (-8.6, 3.9, 14.6).
+
+Door B view, mean / 95th percentile brightness (0-255):
+
+| Area | First pass | Now, red | Now, blue |
+|---|---|---|---|
+| Ring area | 33 / 93 | 22.7 / 102 | 21.0 / 87 |
+| Front sofa | 61 / 103 | 18.5 / 27 | 18.5 / 27 |
+| Left sofa | 60 / 96 | 13.6 / 26 | 13.6 / 26 |
+| Green exit wall, exit sign at 24 | - | 28.1 / 75 | 28.1 / 75 |
+| Green exit wall, exit sign at peak 80 | - | 45.2 / 107 | - |
+
+The ring holds the brightest pixels (99th percentile 241, against 29 on the sofas). Its mean is held down by the black figures.
+
+## Shadows on 22 north-end lights, all four copies
+
+Soft shadows, resolution tier Low. Copy 1: 17 dimmed to 35%, 4 screen lights off. Copy 2: 21 off. The door A prop exit sign keeps its intensity in every copy. Wall, door and ceiling pieces on the line between main room and north corridor now cast **two-sided** shadows (54-55 renderers per copy); this removed about 95% of the light getting round door A.
+
+## Copy 3
+
+`FXLight_ExitSign` copied into `Loop3_Outside/FX_Lights` with the same local position and settings.
+
+## FPS (Play mode in the Editor, 1920x1080 camera, vSync off, average of 2 runs)
+
+| View | Before | After | Frame time |
+|---|---|---|---|
+| Copy 0 door B | 289 | 122 | 3.5 to 8.2 ms |
+| Copy 1 door B | 290 | 132 | 3.4 to 7.6 ms |
+| Copy 2 door B | 268 | 270 | no change |
+| Copy 1 north end | 317 | 166 | 3.2 to 6.0 ms |
+| Copy 2 north end | 282 | 280 | no change |
+| Copy 1 leg 1 | 358 | 232 | 2.8 to 4.3 ms |
+| Copy 2 leg 1 | 334 | 308 | 3.0 to 3.2 ms |
+| Copy 3 leg 1 | 349 | 227 | 2.9 to 4.4 ms |
+
+URP logs that it halves shadow resolution to fit 80-128 shadow maps in the 2048 atlas. No errors or warnings.
 
 ## New lights (all Realtime, under `MainRoom/LightingContrast`)
 
-| Copy | Name | Type | Colour | Intensity | Range | Angle outer / inner | Shadows | Local position, rotation |
-|---|---|---|---|---|---|---|---|---|
-| Loop1_Empty | `FXLight_FrozenKey` | Spot | #B2CCF2 | 320 | 14 | 65 / 30 | Soft | (-4, 4.5, 7) rot (14, 330) |
+| Copy | Name | Type | Colour | Intensity | Range | Angle outer / inner | Shadows |
+|---|---|---|---|---|---|---|---|
+| 1 | `FXLight_FrozenKey` | Spot | #B2CCF2 | 320 | 14 | 65 / 30 | Soft |
+| 1 | `FXLight_Fill` | Spot (down) | #D1D1D6 | 20 | 15 | 160 / 110 | None |
+| 2 | `FXLight_SpotFocus` | Spot (down) | #FFEDD1 | 220 | 7 | 63 / 45 | Soft |
+| 2 | `FXLight_RingRim` | Spot | #EBF0FF | 90 | 18 | 34 / 18 | Soft |
+| 2 | `FXLight_Fill` | Spot (down) | #CCCCD6 | 5 | 15 | 160 / 110 | None |
 
-| Loop1_Empty | `FXLight_Fill` | Spot | #D1D1D6 | 20 | 15 | 160 / 110 | None | (0, 5.5, 1) rot (90, 0) |
+`FXLight_FrozenKey`, `FXLight_RingRim` and the sirens reach the corridor by range; **their shadows are what stop them**. Keep shadows on at bake time.
 
-| Loop2_LightsUp | `FXLight_SpotFocus` | Spot | #FFEDD1 | 70 | 7 | 63 / 45 | Soft | (-2.85, 4.9, 1.85) rot (90, 0) |
+## Materials (`Assets/Materials/LightingContrast/`)
 
-| Loop2_LightsUp | `FXLight_RingRim` | Spot | #EBF0FF | 1100 | 18 | 34 / 18 | Soft | (-4.1, 1.9, 4.7) rot (357, 338) |
+- `*_Dim`: duplicates with emission at 25% (copy 1). `*_Off` of the atlas, `LED_Panel_01` and `Triangles_Wall_01`: duplicates with emission 0 (copy 2).
+- `LED_Panel_02/03/06_Off`, `DanceFloor_Lit_Off`: plain URP Lit, not duplicates, because the original shaders could not give a lit, non-glowing surface.
+- `LED_Panel_02_Backdrop_Off`: lighter version on 6 wall panels behind the ring in copy 2, so the siren colour shows.
 
-| Loop2_LightsUp | `FXLight_Fill` | Spot | #CCCCD6 | 5 | 15 | 160 / 110 | None | (0, 5.5, 1) rot (90, 0) |
-
-- `FXLight_FrozenKey` and `FXLight_RingRim` light the north wall behind the figures. Their range does reach the corridor; **their soft shadows are what stop it**. With them on and off the corridor renders the same. Keep shadows on when choosing bake modes.
-- `FXLight_Fill` is a wide downward spot, so it does not leave a bright patch on the ceiling.
-
-## New materials (`Assets/Materials/LightingContrast/`)
-
-- `PolygonClub_Mat_01_A_Dim`, `LED_Panel_01_Dim`, `Triangles_Wall_01_Dim`: duplicates with emission at 25% (copy 1).
-- `PolygonClub_Mat_01_A_Off`, `LED_Panel_01_Off`, `Triangles_Wall_01_Off`: duplicates with emission 0 (copy 2).
-- `LED_Panel_02_Off`, `LED_Panel_03_Off`, `LED_Panel_06_Off`: **not duplicates.** Plain dark URP Lit. The scrolling shader ties wall colour to glow, so a zero-glow copy would be pure black.
-- `DanceFloor_Lit_Off`: **not a duplicate.** URP Lit with the same floor texture. The original floor shader showed no point or spot light, so nothing could light the ring.
-
-## Checks
+## Checks (second pass)
 
 | Check | Result |
 |---|---|
-| North corridor, copies 1-3, before vs after (7 views each) | Pixel-identical |
-| North corridor, copy 0 | Not changed; small differences only through the open door (animated shaders) |
-| Leg 1 across copies | Same differences before and after this pass (open item 3, plus open vs closed door A) |
-| New lights on vs off: corridor, leg 3, side rooms | No difference |
-| Sirens and operating lamp on vs off: leg 3 and side rooms (copy 2) | No difference: no spill |
-| Leg 3 and side rooms, before vs after | Changed: less coloured spill from the lights that were dimmed or turned off |
-| Copy 2 focus | **Fail** (open item 1) |
-| Walkway door B to door A | Floor is very dark (about 6-11 of 255) in copies 0, 1 and 2 alike; furniture and the far wall are readable |
-| Play mode route, cinematic to exit | Completed, fade reached 1.0, 0 console errors, 0 warnings |
-| Route time | 185 s from player control to exit, against about 127 s recorded before. **Not comparable**: the simulated W key kept dropping in the unfocused Editor and the steering used a different path planner. Walk it by hand to confirm. |
-| Post-processing volumes (optional step) | Skipped: the game cameras have post-processing off, so a local volume would do nothing, and turning it on would change copy 0 |
+| Leg 1 across copies 0-3 | See open item 1 |
+| New lights and sirens on vs off: corridor, leg 3, side rooms, both siren phases | No difference in copies 1-3 |
+| Door B screenshots, copies 0-2 | Saved, plus `copy2_doorB_blue_phase.png` and `play_*` |
+| Play mode | 0 errors, 0 warnings during FPS runs. Full route not re-run: no colliders or scripts changed |
 
-Screenshots are in `Docs/Screenshots/LightingContrast/`. `before_*` are the old door B views; `play_*` were taken in play mode.
+Screenshots are in `Docs/Screenshots/LightingContrast/`. `before_*` show the room before either pass. `preview_copy2_doorB_siren150_NOT_APPLIED.png` is from the first pass and is out of date.
 
 ## Inventory
 
@@ -67,18 +97,18 @@ Screenshots are in `Docs/Screenshots/LightingContrast/`. `before_*` are the old 
 | Emissive | SM_Prop_Light_Stage_04_Light_01 [PolygonClub_Mat_01_A] | 1 | material swapped to PolygonClub_Mat_01_A_Dim (emission 25%) | - |
 | Emissive | SM_Prop_Screen_01 [LED_Panel_03] | 2 | material swapped to LED_Panel_03_Off (emission 0) | - |
 | Emissive | SM_Prop_Screen_02 [LED_Panel_06] | 1 | material swapped to LED_Panel_06_Off (emission 0) | - |
-| Light | L_SM_Prop_DJ_Deck_01 | 1 | UNCHANGED - its range reaches the north corridor (leg 1, incl. the stretch west of door A) | (-2.3, 2.3, 15.0) |
-| Light | L_SM_Prop_DJ_Turntable_02_Screen_01 | 1 | UNCHANGED - its range reaches the north corridor (leg 1, incl. the stretch west of door A) | (-1.6, 2.3, 14.7) |
-| Light | L_SM_Prop_Floor_Light_01 | 1 | UNCHANGED - its range reaches the north corridor (leg 1, incl. the stretch west of door A) | (-6.0, 1.8, 12.8) |
-| Light | L_SM_Prop_Floor_Light_01 | 1 | UNCHANGED - its range reaches corridor leg 1 | (-0.5, 1.8, 12.8) |
-| Light | L_SM_Prop_Floor_Light_02 | 1 | UNCHANGED - its range reaches the north corridor (leg 1, incl. the stretch west of door A) | (-4.0, 1.8, 12.8) |
-| Light | L_SM_Prop_Floor_Light_02 | 1 | UNCHANGED - its range reaches corridor leg 1 | (1.5, 1.8, 12.8) |
-| Light | L_SM_Prop_Light_Stage_03_Ball_01 | 1 | UNCHANGED - its range reaches the north corridor (leg 1, incl. the stretch west of door A) | (-6.9, 0.9, 17.0) |
-| Light | L_SM_Prop_Light_Stage_04_Light_01 | 1 | UNCHANGED - its range reaches corridor leg 1 | (2.4, 0.7, 17.0) |
-| Light | L_SM_Prop_Screen_01 | 1 | UNCHANGED - its range reaches corridor leg 1 | (0.6, 2.6, 16.8) |
-| Light | L_SM_Prop_Screen_01 | 1 | UNCHANGED - its range reaches the north corridor (leg 1, incl. the stretch west of door A) | (-5.1, 2.6, 16.8) |
-| Light | L_SM_Prop_Screen_02 | 1 | UNCHANGED - its range reaches the north corridor (leg 1, incl. the stretch west of door A) | (-2.3, 2.7, 16.8) |
-| Light | L_SM_Prop_Speaker_Large_01 | 2 | UNCHANGED - its range reaches the north corridor (leg 1, incl. the stretch west of door A) | (1.9, 2.0, 15.3) (-6.4, 2.0, 15.3) |
+| Light | L_SM_Prop_DJ_Deck_01 | 1 | shadows on, dimmed to 35% (1.82 to 0.64), NightFlicker disabled | (-2.3, 2.3, 15.0) |
+| Light | L_SM_Prop_DJ_Turntable_02_Screen_01 | 1 | shadows on, off | (-1.6, 2.3, 14.7) |
+| Light | L_SM_Prop_Floor_Light_01 | 1 | shadows on, dimmed to 35% (5.2 to 1.82), NightFlicker disabled | (-6.0, 1.8, 12.8) |
+| Light | L_SM_Prop_Floor_Light_01 | 1 | shadows on, dimmed to 35% (5.2 to 1.82), NightFlicker disabled | (-0.5, 1.8, 12.8) |
+| Light | L_SM_Prop_Floor_Light_02 | 1 | shadows on, dimmed to 35% (5.2 to 1.82), NightFlicker disabled | (-4.0, 1.8, 12.8) |
+| Light | L_SM_Prop_Floor_Light_02 | 1 | shadows on, dimmed to 35% (5.2 to 1.82), NightFlicker disabled | (1.5, 1.8, 12.8) |
+| Light | L_SM_Prop_Light_Stage_03_Ball_01 | 1 | shadows on, dimmed to 35% (5.2 to 1.82), NightFlicker disabled | (-6.9, 0.9, 17.0) |
+| Light | L_SM_Prop_Light_Stage_04_Light_01 | 1 | shadows on, dimmed to 35% (7.8 to 2.73), NightFlicker disabled | (2.4, 0.7, 17.0) |
+| Light | L_SM_Prop_Screen_01 | 1 | shadows on, off | (0.6, 2.6, 16.8) |
+| Light | L_SM_Prop_Screen_01 | 1 | shadows on, off | (-5.1, 2.6, 16.8) |
+| Light | L_SM_Prop_Screen_02 | 1 | shadows on, off | (-2.3, 2.7, 16.8) |
+| Light | L_SM_Prop_Speaker_Large_01 | 2 | shadows on, dimmed to 35% (1.3 to 0.46) | (1.9, 2.0, 15.3) (-6.4, 2.0, 15.3) |
 
 **bar**
 
@@ -118,9 +148,9 @@ Screenshots are in `Docs/Screenshots/LightingContrast/`. `before_*` are the old 
 | Emissive | SM_Prop_Sign_White_Cloud_01 [PolygonClub_Mat_01_A] | 1 | material swapped to PolygonClub_Mat_01_A_Dim (emission 25%) | - |
 | Light | L_SM_Prop_Neon_Shape_01 | 1 | dimmed to 35% (5.72 to 2), NightFlicker disabled | (-16.9, 2.6, -8.6) |
 | Light | L_SM_Prop_Neon_Shape_02 | 1 | dimmed to 35% (5.72 to 2), NightFlicker disabled | (6.3, 2.6, -14.4) |
-| Light | L_SM_Prop_Neon_Shape_03 | 1 | UNCHANGED - its range reaches corridor leg 1 | (4.6, 2.5, 16.9) |
-| Light | L_SM_Prop_Neon_Shape_04 | 1 | UNCHANGED - its range reaches the north corridor (leg 1, incl. the stretch west of door A) | (-9.5, 2.5, 16.9) |
-| Light | L_SM_Prop_Neon_Shape_05 | 1 | UNCHANGED - its range reaches corridor leg 1 | (20.4, 2.4, 16.1) |
+| Light | L_SM_Prop_Neon_Shape_03 | 1 | shadows on, dimmed to 35% (5.72 to 2), NightFlicker disabled | (4.6, 2.5, 16.9) |
+| Light | L_SM_Prop_Neon_Shape_04 | 1 | shadows on, dimmed to 35% (5.72 to 2), NightFlicker disabled | (-9.5, 2.5, 16.9) |
+| Light | L_SM_Prop_Neon_Shape_05 | 1 | shadows on, dimmed to 35% (5.72 to 2), NightFlicker disabled | (20.4, 2.4, 16.1) |
 | Light | L_SM_Prop_Neon_Shape_06 | 1 | dimmed to 35% (5.72 to 2), NightFlicker disabled | (-16.0, 2.5, -9.5) |
 | Light | L_SM_Prop_Neon_Shape_07 | 1 | dimmed to 35% (5.72 to 2), NightFlicker disabled | (18.8, 2.5, 9.5) |
 | Light | L_SM_Prop_Neon_Shape_08 | 1 | dimmed to 35% (5.72 to 2), NightFlicker disabled | (20.3, 3.2, -1.3) |
@@ -129,12 +159,12 @@ Screenshots are in `Docs/Screenshots/LightingContrast/`. `before_*` are the old 
 | Light | L_SM_Prop_Sign_Diamond_Hands_01 | 1 | dimmed to 35% (4.68 to 1.64), NightFlicker disabled | (-2.5, 4.4, -14.2) |
 | Light | L_SM_Prop_Sign_Escape_01 | 1 | dimmed to 35% (3.12 to 1.09) | (3.8, 3.7, -14.4) |
 | Light | L_SM_Prop_Sign_Flamingo_01 | 1 | dimmed to 35% (5.2 to 1.82), NightFlicker disabled | (16.3, 4.0, 9.4) |
-| Light | L_SM_Prop_Sign_Neuroland_01 | 1 | UNCHANGED - its range reaches the north corridor (leg 1, incl. the stretch west of door A) | (-2.3, 4.3, 16.8) |
+| Light | L_SM_Prop_Sign_Neuroland_01 | 1 | shadows on, dimmed to 35% (5.2 to 1.82), NightFlicker disabled | (-2.3, 4.3, 16.8) |
 | Light | L_SM_Prop_Sign_Pink_01 | 1 | dimmed to 35% (5.2 to 1.82), NightFlicker disabled | (-13.6, 3.6, -9.4) |
-| Light | L_SM_Prop_Sign_Pink_Flamingo_01 | 1 | UNCHANGED - its range reaches the north corridor (leg 1, incl. the stretch west of door A) | (-12.5, 3.8, 16.8) |
+| Light | L_SM_Prop_Sign_Pink_Flamingo_01 | 1 | shadows on, dimmed to 35% (5.2 to 1.82), NightFlicker disabled | (-12.5, 3.8, 16.8) |
 | Light | L_SM_Prop_Sign_Pink_Flamingo_02 | 1 | dimmed to 35% (5.2 to 1.82), NightFlicker disabled | (-9.2, 3.4, -12.5) |
-| Light | L_SM_Prop_Sign_Syncola_01 | 1 | UNCHANGED - its range reaches corridor leg 1 | (8.0, 4.0, 16.8) |
-| Light | L_SM_Prop_Sign_Syncola_02 | 1 | UNCHANGED - its range reaches corridor leg 1 | (20.5, 3.6, 13.8) |
+| Light | L_SM_Prop_Sign_Syncola_01 | 1 | shadows on, dimmed to 35% (5.2 to 1.82), NightFlicker disabled | (8.0, 4.0, 16.8) |
+| Light | L_SM_Prop_Sign_Syncola_02 | 1 | shadows on, dimmed to 35% (5.2 to 1.82), NightFlicker disabled | (20.5, 3.6, 13.8) |
 | Light | L_SM_Prop_Sign_White_Cloud_01 | 1 | dimmed to 35% (4.68 to 1.64), NightFlicker disabled | (20.4, 4.0, -1.3) |
 
 **ceiling/club FX**
@@ -148,15 +178,15 @@ Screenshots are in `Docs/Screenshots/LightingContrast/`. `before_*` are the old 
 
 | Kind | Object | Count | What was done | Position(s), copy-local |
 |---|---|---|---|---|
-| Light | FXLight_ExitSign | 1 | UNCHANGED - its range reaches corridor leg 1 | (6.3, 2.6, 14.6) |
+| Light | FXLight_ExitSign | 1 | unchanged (kept: guides to door A) | (6.3, 2.6, 14.6) |
 | Light | L_SM_Prop_Exit_Sign_01 | 1 | unchanged (exit sign, wayfinding) | (3.8, 2.9, -14.4) |
-| Light | L_SM_Prop_Exit_Sign_01 | 1 | UNCHANGED - its range reaches corridor leg 1 | (6.3, 2.9, 16.9) |
+| Light | L_SM_Prop_Exit_Sign_01 | 1 | shadows on | (6.3, 2.9, 16.9) |
 
 **ambient fill / props**
 
 | Kind | Object | Count | What was done | Position(s), copy-local |
 |---|---|---|---|---|
-| Light | L_SM_Prop_Jukebox_01 | 1 | UNCHANGED - its range reaches corridor leg 1 | (19.9, 0.9, 13.0) |
+| Light | L_SM_Prop_Jukebox_01 | 1 | shadows on, dimmed to 35% (5.2 to 1.82), NightFlicker disabled | (19.9, 0.9, 13.0) |
 | Light | L_SM_Prop_TV_01 | 1 | off (inactive) | (20.7, 1.9, -8.0) |
 
 **ambient fill / walls and furniture glow**
@@ -202,18 +232,18 @@ Screenshots are in `Docs/Screenshots/LightingContrast/`. `before_*` are the old 
 | Emissive | SM_Prop_Light_Stage_04_Light_01 [PolygonClub_Mat_01_A] | 1 | material swapped to PolygonClub_Mat_01_A_Off (emission 0) | - |
 | Emissive | SM_Prop_Screen_01 [LED_Panel_03] | 2 | material swapped to LED_Panel_03_Off (emission 0) | - |
 | Emissive | SM_Prop_Screen_02 [LED_Panel_06] | 1 | material swapped to LED_Panel_06_Off (emission 0) | - |
-| Light | L_SM_Prop_DJ_Deck_01 | 1 | UNCHANGED - its range reaches the north corridor (leg 1, incl. the stretch west of door A) | (-2.3, 2.3, 15.0) |
-| Light | L_SM_Prop_DJ_Turntable_02_Screen_01 | 1 | UNCHANGED - its range reaches the north corridor (leg 1, incl. the stretch west of door A) | (-1.6, 2.3, 14.7) |
-| Light | L_SM_Prop_Floor_Light_01 | 1 | UNCHANGED - its range reaches the north corridor (leg 1, incl. the stretch west of door A) | (-6.0, 1.8, 12.8) |
-| Light | L_SM_Prop_Floor_Light_01 | 1 | UNCHANGED - its range reaches corridor leg 1 | (-0.5, 1.8, 12.8) |
-| Light | L_SM_Prop_Floor_Light_02 | 1 | UNCHANGED - its range reaches the north corridor (leg 1, incl. the stretch west of door A) | (-4.0, 1.8, 12.8) |
-| Light | L_SM_Prop_Floor_Light_02 | 1 | UNCHANGED - its range reaches corridor leg 1 | (1.5, 1.8, 12.8) |
-| Light | L_SM_Prop_Light_Stage_03_Ball_01 | 1 | UNCHANGED - its range reaches the north corridor (leg 1, incl. the stretch west of door A) | (-6.9, 0.9, 17.0) |
-| Light | L_SM_Prop_Light_Stage_04_Light_01 | 1 | UNCHANGED - its range reaches corridor leg 1 | (2.4, 0.7, 17.0) |
-| Light | L_SM_Prop_Screen_01 | 1 | UNCHANGED - its range reaches corridor leg 1 | (0.6, 2.6, 16.8) |
-| Light | L_SM_Prop_Screen_01 | 1 | UNCHANGED - its range reaches the north corridor (leg 1, incl. the stretch west of door A) | (-5.1, 2.6, 16.8) |
-| Light | L_SM_Prop_Screen_02 | 1 | UNCHANGED - its range reaches the north corridor (leg 1, incl. the stretch west of door A) | (-2.3, 2.7, 16.8) |
-| Light | L_SM_Prop_Speaker_Large_01 | 2 | UNCHANGED - its range reaches the north corridor (leg 1, incl. the stretch west of door A) | (-6.4, 2.0, 15.3) (1.9, 2.0, 15.3) |
+| Light | L_SM_Prop_DJ_Deck_01 | 1 | shadows on, off | (-2.3, 2.3, 15.0) |
+| Light | L_SM_Prop_DJ_Turntable_02_Screen_01 | 1 | shadows on, off | (-1.6, 2.3, 14.7) |
+| Light | L_SM_Prop_Floor_Light_01 | 1 | shadows on, off | (-6.0, 1.8, 12.8) |
+| Light | L_SM_Prop_Floor_Light_01 | 1 | shadows on, off | (-0.5, 1.8, 12.8) |
+| Light | L_SM_Prop_Floor_Light_02 | 1 | shadows on, off | (-4.0, 1.8, 12.8) |
+| Light | L_SM_Prop_Floor_Light_02 | 1 | shadows on, off | (1.5, 1.8, 12.8) |
+| Light | L_SM_Prop_Light_Stage_03_Ball_01 | 1 | shadows on, off | (-6.9, 0.9, 17.0) |
+| Light | L_SM_Prop_Light_Stage_04_Light_01 | 1 | shadows on, off | (2.4, 0.7, 17.0) |
+| Light | L_SM_Prop_Screen_01 | 1 | shadows on, off | (0.6, 2.6, 16.8) |
+| Light | L_SM_Prop_Screen_01 | 1 | shadows on, off | (-5.1, 2.6, 16.8) |
+| Light | L_SM_Prop_Screen_02 | 1 | shadows on, off | (-2.3, 2.7, 16.8) |
+| Light | L_SM_Prop_Speaker_Large_01 | 2 | shadows on, off | (-6.4, 2.0, 15.3) (1.9, 2.0, 15.3) |
 
 **bar**
 
@@ -253,9 +283,9 @@ Screenshots are in `Docs/Screenshots/LightingContrast/`. `before_*` are the old 
 | Emissive | SM_Prop_Sign_White_Cloud_01 [PolygonClub_Mat_01_A_NeonOff] | 1 | unchanged (already off before this pass) | - |
 | Light | L_SM_Prop_Neon_Shape_01 | 1 | off (inactive) | (-17.9, 2.6, -8.6) |
 | Light | L_SM_Prop_Neon_Shape_02 | 1 | off (inactive) | (6.3, 2.6, -14.4) |
-| Light | L_SM_Prop_Neon_Shape_03 | 1 | UNCHANGED - its range reaches corridor leg 1 | (4.6, 2.5, 16.9) |
-| Light | L_SM_Prop_Neon_Shape_04 | 1 | UNCHANGED - its range reaches the north corridor (leg 1, incl. the stretch west of door A) | (-9.5, 2.5, 16.9) |
-| Light | L_SM_Prop_Neon_Shape_05 | 1 | UNCHANGED - its range reaches corridor leg 1 | (19.4, 2.4, 16.1) |
+| Light | L_SM_Prop_Neon_Shape_03 | 1 | shadows on, off | (4.6, 2.5, 16.9) |
+| Light | L_SM_Prop_Neon_Shape_04 | 1 | shadows on, off | (-9.5, 2.5, 16.9) |
+| Light | L_SM_Prop_Neon_Shape_05 | 1 | shadows on, off | (19.4, 2.4, 16.1) |
 | Light | L_SM_Prop_Neon_Shape_06 | 1 | off (inactive) | (-16.0, 2.5, -9.5) |
 | Light | L_SM_Prop_Neon_Shape_07 | 1 | off (inactive) | (18.8, 2.5, 9.5) |
 | Light | L_SM_Prop_Neon_Shape_08 | 1 | off (inactive) | (19.3, 3.2, -1.3) |
@@ -264,12 +294,12 @@ Screenshots are in `Docs/Screenshots/LightingContrast/`. `before_*` are the old 
 | Light | L_SM_Prop_Sign_Diamond_Hands_01 | 1 | off (inactive) | (-2.5, 4.4, -14.2) |
 | Light | L_SM_Prop_Sign_Escape_01 | 1 | off (inactive) | (3.8, 3.7, -14.4) |
 | Light | L_SM_Prop_Sign_Flamingo_01 | 1 | off (inactive) | (16.3, 4.0, 9.4) |
-| Light | L_SM_Prop_Sign_Neuroland_01 | 1 | UNCHANGED - its range reaches the north corridor (leg 1, incl. the stretch west of door A) | (-2.3, 4.3, 16.8) |
+| Light | L_SM_Prop_Sign_Neuroland_01 | 1 | shadows on, off | (-2.3, 4.3, 16.8) |
 | Light | L_SM_Prop_Sign_Pink_01 | 1 | off (inactive) | (-13.6, 3.6, -9.4) |
-| Light | L_SM_Prop_Sign_Pink_Flamingo_01 | 1 | UNCHANGED - its range reaches the north corridor (leg 1, incl. the stretch west of door A) | (-12.5, 3.8, 16.8) |
+| Light | L_SM_Prop_Sign_Pink_Flamingo_01 | 1 | shadows on, off | (-12.5, 3.8, 16.8) |
 | Light | L_SM_Prop_Sign_Pink_Flamingo_02 | 1 | off (inactive) | (-10.4, 3.4, -12.5) |
-| Light | L_SM_Prop_Sign_Syncola_01 | 1 | UNCHANGED - its range reaches corridor leg 1 | (8.0, 4.0, 16.8) |
-| Light | L_SM_Prop_Sign_Syncola_02 | 1 | UNCHANGED - its range reaches corridor leg 1 | (19.3, 3.6, 13.8) |
+| Light | L_SM_Prop_Sign_Syncola_01 | 1 | shadows on, off | (8.0, 4.0, 16.8) |
+| Light | L_SM_Prop_Sign_Syncola_02 | 1 | shadows on, off | (19.3, 3.6, 13.8) |
 | Light | L_SM_Prop_Sign_White_Cloud_01 | 1 | off (inactive) | (19.2, 4.0, -1.3) |
 
 **ceiling/club FX**
@@ -282,15 +312,15 @@ Screenshots are in `Docs/Screenshots/LightingContrast/`. `before_*` are the old 
 
 | Kind | Object | Count | What was done | Position(s), copy-local |
 |---|---|---|---|---|
-| Light | FXLight_ExitSign | 1 | UNCHANGED - its range reaches corridor leg 1 | (6.3, 2.6, 14.6) |
+| Light | FXLight_ExitSign | 1 | unchanged (kept: guides to door A) | (6.3, 2.6, 14.6) |
 | Light | L_SM_Prop_Exit_Sign_01 | 1 | unchanged (exit sign, wayfinding) | (3.8, 2.9, -14.4) |
-| Light | L_SM_Prop_Exit_Sign_01 | 1 | UNCHANGED - its range reaches corridor leg 1 | (6.3, 2.9, 16.9) |
+| Light | L_SM_Prop_Exit_Sign_01 | 1 | shadows on | (6.3, 2.9, 16.9) |
 
 **ambient fill / props**
 
 | Kind | Object | Count | What was done | Position(s), copy-local |
 |---|---|---|---|---|
-| Light | L_SM_Prop_Jukebox_01 | 1 | UNCHANGED - its range reaches corridor leg 1 | (18.9, 0.9, 13.0) |
+| Light | L_SM_Prop_Jukebox_01 | 1 | shadows on, off | (18.9, 0.9, 13.0) |
 | Light | L_SM_Prop_TV_01 | 1 | off (inactive) | (19.7, 1.9, -8.0) |
 
 **ambient fill / walls and furniture glow**
@@ -320,5 +350,5 @@ Screenshots are in `Docs/Screenshots/LightingContrast/`. `before_*` are the old 
 | Emissive | Front [Flipbook_Dancer_01_Frozen] | 9 | unchanged (silhouettes, unlit black) | - |
 | Emissive | Phone_Screen [Phone_Screen_Lit] | 1 | unchanged (story) | - |
 | Light | FXLight_OperatingLamp | 1 | unchanged (story light on TheSpot) | (-2.9, 5.4, 1.9) |
-| Light | FXLight_Siren_Blue | 1 | unchanged (siren, kept) | (-1.3, 2.4, -18.8) |
-| Light | FXLight_Siren_Red | 1 | unchanged (siren, kept) | (-3.7, 2.4, -18.8) |
+| Light | FXLight_Siren_Blue | 1 | spot, intensity 150, moved behind the ring (see Sirens) | (-8.6, 3.9, 14.6) |
+| Light | FXLight_Siren_Red | 1 | spot, intensity 150, moved behind the ring (see Sirens) | (-10.6, 3.9, 14.6) |
