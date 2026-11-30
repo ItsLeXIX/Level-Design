@@ -84,6 +84,7 @@ mono_crash.*
 *.unitypackage
 *.unitypackage.meta
 *.app
+*Builds
 
 # Crashlytics generated file
 crashlytics-build.properties
